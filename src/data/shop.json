@@ -1,11 +1,11 @@
 {
   "name": {
-    "en": "Ember & Oak Coffee",
-    "my": "အမ်ဘာ အန် အုတ် ကော်ဖီ"
+    "en": "the dose",
+    "my": "the dose"
   },
   "wordmark": {
-    "en": "Ember & Oak",
-    "my": "အမ်ဘာ အန် အုတ်"
+    "en": "the dose",
+    "my": "the dose"
   },
   "nameAccent": {
     "en": "Coffee",
@@ -16,8 +16,8 @@
     "my": "ကော်ဖီဆိုင်"
   },
   "tagline": {
-    "en": "Specialty coffee, fresh bakes, and slow mornings in the heart of Yangon.",
-    "my": "ရန်ကုန်မြို့လယ်မှာ အရသာထူးကဲတဲ့ ကော်ဖီ၊ လတ်လတ်ဆတ်ဆတ် မုန့်တွေနဲ့ အေးချမ်းတဲ့ မနက်ခင်းကို ခံစားလိုက်ပါ။"
+    "en": "YOUR DAILY DOSE OF HAPPINESSS",
+    "my": "သင့်အတွက် နေ့စဉ်ပျော်ရွှင်မှုလေးတစ်ခွက်ကို ခံစားလိုက်ပါ။"
   },
   "logo": "/images/logo.svg",
   "cover": {
