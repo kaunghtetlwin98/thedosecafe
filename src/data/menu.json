@@ -1,0 +1,735 @@
+{
+  "categories": [
+    {
+      "id": "signature",
+      "name": {
+        "en": "Signature",
+        "my": "ဆိုင်အထူးမီနူး"
+      },
+      "description": {
+        "en": "House creations, made with a little extra care.",
+        "my": "ဆိုင်အတွက် သီးသန့်ဖန်တီးထားတဲ့ အထူးဖျော်ရည်များ။"
+      }
+    },
+    {
+      "id": "coffee",
+      "name": {
+        "en": "Coffee",
+        "my": "ကော်ဖီ"
+      },
+      "description": {
+        "en": "Espresso classics, brewed fresh to order.",
+        "my": "မှာယူမှ လတ်လတ်ဆတ်ဆတ် ဖျော်ပေးတဲ့ ကော်ဖီများ။"
+      }
+    },
+    {
+      "id": "non-coffee",
+      "name": {
+        "en": "Non-Coffee",
+        "my": "ကော်ဖီမပါသောဖျော်ရည်"
+      }
+    },
+    {
+      "id": "tea",
+      "name": {
+        "en": "Tea",
+        "my": "လက်ဖက်ရည်"
+      }
+    },
+    {
+      "id": "smoothies",
+      "name": {
+        "en": "Smoothies",
+        "my": "စမူသီ"
+      }
+    },
+    {
+      "id": "bakery",
+      "name": {
+        "en": "Bakery",
+        "my": "မုန့်ဖုတ်"
+      }
+    },
+    {
+      "id": "snacks",
+      "name": {
+        "en": "Snacks",
+        "my": "အဆာပြေ"
+      }
+    },
+    {
+      "id": "main-course",
+      "name": {
+        "en": "Main Course",
+        "my": "အဓိကဟင်းလျာ"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "burnt-honey-latte",
+      "category": "signature",
+      "name": {
+        "en": "Burnt Honey Latte",
+        "my": "ပျားရည်လတ်တေး"
+      },
+      "description": {
+        "en": "Double espresso with caramelized honey, silky milk, and a pinch of sea salt.",
+        "my": "အက်စ်ပရက်ဆို နှစ်ရှော့ကို အနည်းငယ်ကျိုထားသော ပျားရည်၊ နို့နှင့် ပင်လယ်ဆား အနည်းငယ်တို့ဖြင့် ရောစပ်ထားသည်။"
+      },
+      "price": 8500,
+      "image": "/images/burnt-honey-latte.webp",
+      "tags": [
+        "bestSeller"
+      ],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Hot · Regular",
+            "my": "အပူ · ပုံမှန်"
+          },
+          "price": 8500
+        },
+        {
+          "name": {
+            "en": "Hot · Large",
+            "my": "အပူ · ခွက်ကြီး"
+          },
+          "price": 9500
+        },
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 9000
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 10000
+        }
+      ]
+    },
+    {
+      "id": "orange-espresso",
+      "category": "signature",
+      "name": {
+        "en": "Orange Espresso",
+        "my": "လိမ္မော် အက်စ်ပရက်ဆို"
+      },
+      "description": {
+        "en": "Bright, fresh orange juice topped with a bold shot of espresso.",
+        "my": "လတ်လတ်ဆတ်ဆတ်ညှစ်ထားသော လိမ္မော်ရည်ပေါ်တွင် အက်စ်ပရက်ဆို တစ်ရှော့ လောင်းထည့်ထားသည်။"
+      },
+      "price": 8500,
+      "image": "/images/orange-espresso.webp",
+      "tags": [
+        "signature"
+      ],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 8500
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 10000
+        }
+      ]
+    },
+    {
+      "id": "coconut-cloud",
+      "category": "signature",
+      "name": {
+        "en": "Coconut Cloud",
+        "my": "အုန်းနို့အမြှုပ် ကော်ဖီ"
+      },
+      "description": {
+        "en": "Cold brew over ice with lightly sweetened coconut cream foam.",
+        "my": "အအေးစိမ်ကော်ဖီကို ရေခဲနှင့်ဖျော်ပြီး အချိုပေါ့သော အုန်းနို့အမြှုပ် တင်ထားသည်။"
+      },
+      "price": 9000,
+      "image": "/images/coconut-cloud.webp",
+      "tags": [
+        "new"
+      ],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 9000
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 10500
+        }
+      ]
+    },
+    {
+      "id": "flat-white",
+      "category": "coffee",
+      "name": {
+        "en": "Flat White",
+        "my": "ဖလက်ဝိုက်"
+      },
+      "description": {
+        "en": "A double ristretto softened with a thin layer of velvety steamed milk.",
+        "my": "အရသာပြင်းသော ရစ်စထရက်တို နှစ်ရှော့တွင် အမြှုပ်နုနုပါသော နို့ပူကို ထည့်ထားသည်။"
+      },
+      "price": 7000,
+      "image": "/images/flat-white.webp",
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "iced-latte",
+      "category": "coffee",
+      "name": {
+        "en": "Iced Latte",
+        "my": "လတ်တေးအအေး"
+      },
+      "description": {
+        "en": "House espresso poured over cold milk and ice.",
+        "my": "ဆိုင်သုံး အက်စ်ပရက်ဆိုကို နို့အေးနှင့် ရေခဲပေါ် လောင်းထည့်ထားသည်။"
+      },
+      "price": 7500,
+      "image": "/images/iced-latte.webp",
+      "tags": [
+        "bestSeller"
+      ],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 7500
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 9000
+        }
+      ]
+    },
+    {
+      "id": "cappuccino",
+      "category": "coffee",
+      "name": {
+        "en": "Cappuccino",
+        "my": "ကပ်ပူချီနို"
+      },
+      "description": {
+        "en": "Rich espresso with steamed milk and a generous cap of foam.",
+        "my": "အရသာပြည့်ဝသော အက်စ်ပရက်ဆိုတွင် နို့ပူထည့်ပြီး နို့အမြှုပ်ထူထူ တင်ထားသည်။"
+      },
+      "price": 7000,
+      "image": "/images/cappuccino.webp",
+      "tags": [],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Hot · Regular",
+            "my": "အပူ · ပုံမှန်"
+          },
+          "price": 7000
+        },
+        {
+          "name": {
+            "en": "Hot · Large",
+            "my": "အပူ · ခွက်ကြီး"
+          },
+          "price": 8500
+        }
+      ]
+    },
+    {
+      "id": "americano",
+      "category": "coffee",
+      "name": {
+        "en": "Americano",
+        "my": "အမေရိကာနို"
+      },
+      "description": {
+        "en": "House espresso with filtered water for a clean, mellow finish.",
+        "my": "ဆိုင်သုံး အက်စ်ပရက်ဆိုကို စစ်ထားသောရေနှင့် ရောဖျော်ထားသဖြင့် သောက်ရပေါ့ပါးသည်။"
+      },
+      "price": 6000,
+      "image": "/images/americano.webp",
+      "tags": [],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Hot · Regular",
+            "my": "အပူ · ပုံမှန်"
+          },
+          "price": 6000
+        },
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 6500
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 7500
+        }
+      ]
+    },
+    {
+      "id": "matcha-latte",
+      "category": "non-coffee",
+      "name": {
+        "en": "Matcha Latte",
+        "my": "မတ်ချာလတ်တေး"
+      },
+      "description": {
+        "en": "Whisked Japanese matcha with milk and a touch of cane syrup.",
+        "my": "ဂျပန်မတ်ချာ လက်ဖက်မှုန့်ကို မွှေဖျော်ပြီး နို့နှင့် ကြံသကြားရည် အနည်းငယ် ထည့်ထားသည်။"
+      },
+      "price": 8500,
+      "image": "/images/matcha-latte.webp",
+      "tags": [
+        "bestSeller"
+      ],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Hot · Regular",
+            "my": "အပူ · ပုံမှန်"
+          },
+          "price": 8500
+        },
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 9000
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 10500
+        }
+      ]
+    },
+    {
+      "id": "dark-chocolate",
+      "category": "non-coffee",
+      "name": {
+        "en": "Dark Chocolate",
+        "my": "ချောကလက်နက်ဖျော်ရည်"
+      },
+      "description": {
+        "en": "Dark cocoa whisked with whole milk for a deep, bittersweet finish.",
+        "my": "အရသာခါးချိုသော ကိုကိုးမှုန့်ကို အဆီပြည့်နို့နှင့် မွှေဖျော်ထားသည်။"
+      },
+      "price": 7500,
+      "image": "/images/dark-chocolate.webp",
+      "tags": [],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Hot · Regular",
+            "my": "အပူ · ပုံမှန်"
+          },
+          "price": 7500
+        },
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 8000
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 9500
+        }
+      ]
+    },
+    {
+      "id": "strawberry-milk",
+      "category": "non-coffee",
+      "name": {
+        "en": "Strawberry Milk",
+        "my": "စတော်ဘယ်ရီနို့"
+      },
+      "description": {
+        "en": "Chilled milk layered with house-made strawberry compote.",
+        "my": "နို့အေးနှင့် ဆိုင်တွင် ချက်ထားသော စတော်ဘယ်ရီယိုကို အလွှာလိုက် ထည့်ထားသည်။"
+      },
+      "price": 8000,
+      "image": "/images/strawberry-milk.webp",
+      "tags": [
+        "new"
+      ],
+      "available": true
+    },
+    {
+      "id": "jasmine-tea",
+      "category": "tea",
+      "name": {
+        "en": "Jasmine Green Tea",
+        "my": "စံပယ်လက်ဖက်စိမ်းရည်"
+      },
+      "description": {
+        "en": "Loose-leaf green tea scented with jasmine blossoms.",
+        "my": "စံပယ်ပန်းရနံ့ စိမ့်ဝင်နေသော လက်ဖက်စိမ်းရွက်ကို နှပ်ထားသည်။"
+      },
+      "price": 5500,
+      "image": "/images/jasmine-tea.webp",
+      "tags": [],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Hot · Regular",
+            "my": "အပူ · ပုံမှန်"
+          },
+          "price": 5500
+        },
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 6000
+        }
+      ]
+    },
+    {
+      "id": "peach-iced-tea",
+      "category": "tea",
+      "name": {
+        "en": "Peach Iced Tea",
+        "my": "မက်မွန်လက်ဖက်ရည်အေး"
+      },
+      "description": {
+        "en": "Chilled black tea with ripe peach, fresh lemon, and mint.",
+        "my": "အေးမြသော လက်ဖက်ရည်ကြမ်းကို မက်မွန်သီးမှည့်၊ သံပရာနှင့် ပူဒီနာရွက်တို့ဖြင့် ဖျော်ထားသည်။"
+      },
+      "price": 7000,
+      "image": "/images/peach-iced-tea.webp",
+      "tags": [],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 7000
+        },
+        {
+          "name": {
+            "en": "Iced · Large",
+            "my": "အအေး · ခွက်ကြီး"
+          },
+          "price": 8500
+        }
+      ]
+    },
+    {
+      "id": "myanmar-milk-tea",
+      "category": "tea",
+      "name": {
+        "en": "Myanmar Milk Tea",
+        "my": "မြန်မာနို့လက်ဖက်ရည်"
+      },
+      "description": {
+        "en": "Strong black tea rounded out with condensed and evaporated milk.",
+        "my": "အရသာပြင်းသော လက်ဖက်ရည်ကြမ်းကို နို့ဆီနှင့် နို့စိမ်းတို့ဖြင့် ဖျော်ထားသည်။"
+      },
+      "price": 6000,
+      "image": "/images/myanmar-milk-tea.webp",
+      "tags": [
+        "signature"
+      ],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Hot · Regular",
+            "my": "အပူ · ပုံမှန်"
+          },
+          "price": 6000
+        },
+        {
+          "name": {
+            "en": "Iced · Regular",
+            "my": "အအေး · ပုံမှန်"
+          },
+          "price": 6500
+        }
+      ]
+    },
+    {
+      "id": "mango-smoothie",
+      "category": "smoothies",
+      "name": {
+        "en": "Mango Yogurt Smoothie",
+        "my": "သရက်သီးဒိန်ချဉ် စမူသီ"
+      },
+      "description": {
+        "en": "Ripe mango blended with plain yogurt and a squeeze of lime.",
+        "my": "သရက်သီးမှည့်ကို ဒိန်ချဉ်နှင့် သံပရာရည် အနည်းငယ်တို့ဖြင့် ကြိတ်ဖျော်ထားသည်။"
+      },
+      "price": 8500,
+      "image": "/images/mango-smoothie.webp",
+      "tags": [],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Regular",
+            "my": "ပုံမှန်"
+          },
+          "price": 8500
+        },
+        {
+          "name": {
+            "en": "Large",
+            "my": "ခွက်ကြီး"
+          },
+          "price": 10000
+        }
+      ]
+    },
+    {
+      "id": "berry-smoothie",
+      "category": "smoothies",
+      "name": {
+        "en": "Mixed Berry Smoothie",
+        "my": "ဘယ်ရီသီးစုံ စမူသီ"
+      },
+      "description": {
+        "en": "A bright blend of strawberries, blueberries, banana, and yogurt.",
+        "my": "စတော်ဘယ်ရီ၊ ဘလူးဘယ်ရီ၊ ငှက်ပျောသီးနှင့် ဒိန်ချဉ်တို့ကို ရောကြိတ်ထားသည်။"
+      },
+      "price": 9500,
+      "image": "/images/berry-smoothie.webp",
+      "tags": [],
+      "available": true,
+      "variants": [
+        {
+          "name": {
+            "en": "Regular",
+            "my": "ပုံမှန်"
+          },
+          "price": 9500
+        },
+        {
+          "name": {
+            "en": "Large",
+            "my": "ခွက်ကြီး"
+          },
+          "price": 11000
+        }
+      ]
+    },
+    {
+      "id": "banana-oat-smoothie",
+      "category": "smoothies",
+      "name": {
+        "en": "Banana Oat Smoothie",
+        "my": "ငှက်ပျောသီးနှင့် အုတ်ဂျုံ စမူသီ"
+      },
+      "description": {
+        "en": "Banana, rolled oats, and oat milk blended with a dash of cinnamon.",
+        "my": "ငှက်ပျောသီး၊ အုတ်ဂျုံပြားနှင့် အုတ်ဂျုံနို့ကို သစ်ကြံပိုးမှုန့် အနည်းငယ်ထည့်ပြီး ကြိတ်ဖျော်ထားသည်။"
+      },
+      "price": 8500,
+      "image": "/images/banana-oat-smoothie.webp",
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "butter-croissant",
+      "category": "bakery",
+      "name": {
+        "en": "Butter Croissant",
+        "my": "ထောပတ်ခရိုဆွန်"
+      },
+      "description": {
+        "en": "An all-butter pastry with crisp, flaky layers and a soft centre.",
+        "my": "ထောပတ်ဖြင့် ပြုလုပ်ထားပြီး အပြင်အလွှာကြွပ်၍ အတွင်းသား နူးညံ့သော မုန့်ဖုတ်။"
+      },
+      "price": 5500,
+      "image": "/images/butter-croissant.webp",
+      "tags": [
+        "bestSeller"
+      ],
+      "available": true
+    },
+    {
+      "id": "pain-au-chocolat",
+      "category": "bakery",
+      "name": {
+        "en": "Pain au Chocolat",
+        "my": "ချောကလက် မုန့်ဖုတ်"
+      },
+      "description": {
+        "en": "Golden laminated pastry wrapped around dark chocolate batons.",
+        "my": "အလွှာလိုက်ထပ်ထားသော မုန့်သားထဲတွင် ချောကလက်နက်ချောင်းများ ထည့်၍ ရွှေရောင်သန်းအောင် ဖုတ်ထားသည်။"
+      },
+      "price": 6500,
+      "image": "/images/pain-au-chocolat.webp",
+      "tags": [],
+      "available": false
+    },
+    {
+      "id": "banana-bread",
+      "category": "bakery",
+      "name": {
+        "en": "Banana Bread",
+        "my": "ငှက်ပျောသီး ကိတ်မုန့်"
+      },
+      "description": {
+        "en": "A thick slice of banana loaf with toasted walnuts.",
+        "my": "မီးကင်ထားသော သစ်ကြားသီးပါသည့် ငှက်ပျောကိတ်မုန့် အထူတစ်ချပ်။"
+      },
+      "price": 6000,
+      "image": "/images/banana-bread.webp",
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "truffle-fries",
+      "category": "snacks",
+      "name": {
+        "en": "Truffle Parmesan Fries",
+        "my": "ထရပ်ဖဲလ် ပါမီဇန် အာလူးချောင်းကြော်"
+      },
+      "description": {
+        "en": "Crisp fries tossed in truffle oil and finished with parmesan and parsley.",
+        "my": "ကြွပ်ရွသော အာလူးချောင်းကြော်ကို ထရပ်ဖဲလ်ဆီနှင့် နယ်ပြီး ပါမီဇန်ချိစ်နှင့် ပါစလီရွက် ဖြူးထားသည်။"
+      },
+      "price": 9000,
+      "image": "/images/truffle-fries.webp",
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "chicken-bites",
+      "category": "snacks",
+      "name": {
+        "en": "Crispy Chicken Bites",
+        "my": "ကြက်သားကြွပ်ကြော်"
+      },
+      "description": {
+        "en": "Golden bite-sized chicken served with a sweet chilli dipping sauce.",
+        "my": "တစ်ကိုက်စာ ကြက်သားတုံးများကို ရွှေရောင်သန်းအောင် ကြော်ပြီး ငရုတ်ဆော့စ်အချိုနှင့် တွဲဖက်ထားသည်။"
+      },
+      "price": 10500,
+      "image": "/images/chicken-bites.webp",
+      "tags": [
+        "new"
+      ],
+      "available": true
+    },
+    {
+      "id": "grilled-cheese",
+      "category": "snacks",
+      "name": {
+        "en": "Grilled Cheese",
+        "my": "ချိစ်ပေါင်မုန့်ကင်"
+      },
+      "description": {
+        "en": "Sourdough toasted with melted cheddar and mozzarella.",
+        "my": "ဆာဝါဒိုးပေါင်မုန့်ကြားတွင် ချက်ဒါနှင့် မိုဇာရဲလားချိစ် ထည့်၍ ချိစ်ပျော်သည်အထိ ကင်ထားသည်။"
+      },
+      "price": 9500,
+      "image": "/images/grilled-cheese.webp",
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "chicken-rice-bowl",
+      "category": "main-course",
+      "name": {
+        "en": "Ginger Chicken Rice Bowl",
+        "my": "ဂျင်းကြက်သား ထမင်းပန်းကန်"
+      },
+      "description": {
+        "en": "Soy-ginger chicken, jasmine rice, pickled cucumber, and a jammy egg.",
+        "my": "ပဲငံပြာရည်နှင့် ဂျင်းတို့ဖြင့် ချက်ထားသော ကြက်သားကို စံပယ်ဆန်ထမင်း၊ သခွားသီးချဉ်နှင့် ကြက်ဥပြုတ် အနှစ်ပျော့တို့ဖြင့် တွဲဖက်ထားသည်။"
+      },
+      "price": 14500,
+      "image": "/images/chicken-rice-bowl.webp",
+      "tags": [
+        "bestSeller"
+      ],
+      "available": true
+    },
+    {
+      "id": "mushroom-pasta",
+      "category": "main-course",
+      "name": {
+        "en": "Creamy Mushroom Pasta",
+        "my": "မှိုခရင်မ် ပါစတာ"
+      },
+      "description": {
+        "en": "Pasta with sautéed mushrooms, garlic cream, parmesan, and parsley.",
+        "my": "ပါစတာခေါက်ဆွဲကို ဆီသတ်ထားသော မှို၊ ကြက်သွန်ဖြူခရင်မ်၊ ပါမီဇန်ချိစ်နှင့် ပါစလီရွက်တို့ဖြင့် ချက်ထားသည်။"
+      },
+      "price": 15500,
+      "image": "/images/mushroom-pasta.webp",
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "breakfast-plate",
+      "category": "main-course",
+      "name": {
+        "en": "All-Day Breakfast Plate",
+        "my": "တစ်နေ့လုံးရသော နံနက်စာပန်းကန်"
+      },
+      "description": {
+        "en": "Soft scrambled eggs, grilled tomato, chicken sausage, and sourdough toast.",
+        "my": "နူးညံ့သော ကြက်ဥမွှေကြော်၊ ခရမ်းချဉ်သီးကင်၊ ကြက်သားဝက်အူချောင်းနှင့် ဆာဝါဒိုးပေါင်မုန့်ကင်တို့ ပါဝင်သည်။"
+      },
+      "price": 16500,
+      "image": "/images/breakfast-plate.webp",
+      "tags": [
+        "signature"
+      ],
+      "available": true
+    }
+  ]
+}

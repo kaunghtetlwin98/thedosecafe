@@ -1,0 +1,108 @@
+import { Clock3, Facebook, Globe2, Instagram, Mail, MapPin, Phone } from 'lucide-react'
+import { languageOptions, localize } from '../data/ui.js'
+
+export function ShopMark({ shop, language }) {
+  return (
+    <a href="#top" className="shop-mark inline-flex items-center">
+      <img src={shop.logo} alt="" width="44" height="44" />
+      <span className="min-w-0">
+        <strong>{localize(shop.wordmark, language)}</strong>
+        <small>{localize(shop.brandLine, language)}</small>
+      </span>
+    </a>
+  )
+}
+
+export function Header({ shop, language, setLanguage, text }) {
+  return (
+    <header className="masthead" id="top">
+      <div className="container-shell flex items-center justify-between gap-3">
+        <ShopMark shop={shop} language={language} />
+        <div className="header-actions flex items-center">
+          <a className="visit-link inline-flex items-center gap-2" href="#visit">
+            <MapPin size={16} aria-hidden="true" /> {text.visit}
+          </a>
+          <div className="language-switch flex items-center" role="group" aria-label={text.language}>
+            <Globe2 className="language-icon" size={16} aria-hidden="true" />
+            {languageOptions.map(({ id, label, name }) => (
+              <button key={id} type="button" lang={id} aria-label={name} aria-pressed={id === language}
+                onClick={() => setLanguage(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export function Hero({ shop, language }) {
+  return (
+    <section className="hero container-shell" aria-labelledby="cafe-name">
+      <div className="hero-inner">
+        <picture aria-hidden={!localize(shop.cover.alt, language)}>
+          {shop.cover.mobile && <source media="(max-width: 650px)" srcSet={shop.cover.mobile} />}
+          <img src={shop.cover.src} alt={localize(shop.cover.alt, language)} width="1920" height="640"
+            fetchPriority="high" decoding="async" />
+        </picture>
+        <div className="hero-content relative">
+          <div className="hero-location flex items-center gap-2">
+            <MapPin size={15} aria-hidden="true" /> {localize(shop.shortAddress, language)}
+          </div>
+          <h1 id="cafe-name">{localize(shop.wordmark, language)} <em>{localize(shop.nameAccent, language)}</em></h1>
+          <p>{localize(shop.tagline, language)}</p>
+          <a href="#visit" className="hero-hours inline-flex items-center gap-2">
+            <Clock3 size={16} aria-hidden="true" />
+            {localize(shop.hoursSummary, language)}
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const socialIcons = { Instagram, Facebook }
+
+export function Footer({ shop, language, text }) {
+  return (
+    <footer id="visit" className="site-footer" aria-labelledby="visit-title">
+      <div className="container-shell footer-grid grid">
+        <div>
+          <ShopMark shop={shop} language={language} />
+          <h2 id="visit-title">{text.visit}</h2>
+          <p>{localize(shop.tagline, language)}</p>
+        </div>
+        <div>
+          <h3><Clock3 aria-hidden="true" size={17} /> {text.hours}</h3>
+          <dl>
+            {shop.hours.map((entry, index) => (
+              <div key={index}>
+                <dt>{localize(entry.days, language)}</dt>
+                <dd>{localize(entry.time, language)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h3><MapPin aria-hidden="true" size={17} /> {text.address}</h3>
+          <address>{localize(shop.address, language)}</address>
+          {shop.mapsUrl && <a href={shop.mapsUrl}>{text.directions}</a>}
+        </div>
+        <div>
+          <h3><Phone aria-hidden="true" size={17} /> {text.contact}</h3>
+          {shop.phone && <a className="contact-link" href={shop.phone.href}>{shop.phone.display}</a>}
+          {shop.email && <a className="contact-link" href={'mailto:' + shop.email}><Mail size={14} aria-hidden="true" /> {shop.email}</a>}
+          {!!shop.socials.length && (
+            <ul className="social-links flex flex-wrap" aria-label={text.socials}>
+              {shop.socials.map(({ platform, url }) => {
+                const Icon = socialIcons[platform]
+                return <li key={platform}><a href={url}>{Icon && <Icon size={15} aria-hidden="true" />}{platform}</a></li>
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </footer>
+  )
+}
