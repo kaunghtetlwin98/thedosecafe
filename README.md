@@ -1,4 +1,4 @@
-# Ember & Oak Coffee
+# the dose COFFEE HOUSE
 
 A reusable static QR menu for cafés and coffee shops, built with React, Vite, Tailwind CSS, and Lucide. The sample café, its contact details, and its menu illustrate what customers see after scanning a QR code. Replace the sample details before publishing.
 
