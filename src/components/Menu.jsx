@@ -92,7 +92,7 @@ function MenuCard({ item, language, text }) {
   const chosen = temperatures.find(({ name }) => name.en === temperature) ?? temperatures[0]
   const shown = temperatures.length > 1 ? chosen : { image: chosen?.image ?? item.image }
   const name = localize(item.name, language)
-  const variablePrice = item.variants?.some((variant) => variant.price !== item.price)
+  const variablePrice = !chosen && item.variants?.some((variant) => variant.price !== item.price)
   return (
     <article className={'menu-card ' + (item.available ? '' : 'sold-out')}>
       <div className="card-images">
@@ -113,9 +113,9 @@ function MenuCard({ item, language, text }) {
         )}
         <h3>{name}</h3>
         <p>{localize(item.description, language)}</p>
-        <div className="card-bottom">
+        <div className="card-bottom" aria-live={temperatures.length > 1 ? 'polite' : undefined}>
           {variablePrice && <span className="from-price">{text.from} </span>}
-          <Price amount={item.price} language={language} text={text} />
+          <Price amount={chosen?.price ?? item.price} language={language} text={text} />
         </div>
       </div>
     </article>

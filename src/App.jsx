@@ -84,13 +84,15 @@ export default function App() {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(update)
     }
-    const observer = new ResizeObserver(() => {
+    function measureStickyControls() {
       app.style.setProperty('--header-height', header.offsetHeight + 'px')
       app.style.setProperty('--controls-height', controls.offsetHeight + 'px')
       onScroll()
-    })
+    }
+    const observer = new ResizeObserver(measureStickyControls)
     observer.observe(header)
     observer.observe(controls)
+    measureStickyControls()
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
@@ -99,6 +101,21 @@ export default function App() {
       observer.disconnect()
     }
   }, [sections])
+
+  useEffect(() => {
+    const initialHash = window.location.hash
+    const target = document.getElementById(initialHash.slice(1))
+    if (!target) return
+
+    // Fragment targets render after the static HTML loads. Wait for fonts so the sticky offset is final.
+    let mounted = true
+    document.fonts.ready.then(() => {
+      if (mounted && window.location.hash === initialHash) {
+        target.scrollIntoView({ behavior: 'instant' })
+      }
+    })
+    return () => { mounted = false }
+  }, [])
 
   return (
     <div className="app" id="top" ref={appRef} style={theme}>

@@ -18,7 +18,8 @@ function translated(value, label, allowEmpty = false) {
 }
 
 function asset(path, label, webp = false) {
-  if (!/^\/images\/[\w.-]+(?:\/[\w.-]+)*$/i.test(path ?? '') || path.split('/').includes('..')) {
+  if (typeof path !== 'string' || !/^\/images\/[\w.-]+(?:\/[\w.-]+)*$/i.test(path)
+    || path.split('/').some((part) => part === '.' || part === '..')) {
     errors.push(label + ' needs a local /images/ path.')
     return
   }
@@ -27,7 +28,8 @@ function asset(path, label, webp = false) {
     expect(statSync(url).isFile(), label + ' must refer to a file.')
     if (webp) {
       const bytes = readFileSync(url)
-      expect(path.endsWith('.webp') && bytes.toString('ascii', 8, 12) === 'WEBP',
+      expect(path.endsWith('.webp') && bytes.toString('ascii', 0, 4) === 'RIFF'
+        && bytes.toString('ascii', 8, 12) === 'WEBP',
         label + ' must be a WebP image.')
     }
   } catch {
@@ -49,12 +51,30 @@ function price(value, label) {
   expect(Number.isSafeInteger(value) && value >= 0, label + ' needs a whole, nonnegative MMK price.')
 }
 
+function httpsUrl(value) {
+  try {
+    return new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
 for (const key of ['name', 'wordmark', 'nameAccent', 'brandLine', 'tagline', 'shortAddress', 'address', 'hoursSummary']) {
   translated(shop[key], 'shop.' + key, key === 'nameAccent')
 }
 asset(shop.logo, 'shop.logo')
 asset(shop.cover?.src, 'shop.cover.src', true)
 if (shop.cover?.mobile) asset(shop.cover.mobile, 'shop.cover.mobile', true)
+translated(shop.seoDescription, 'shop.seoDescription')
+expect(httpsUrl(shop.siteUrl), 'shop.siteUrl needs the public HTTPS menu URL.')
+const shareErrorCount = errors.length
+asset(shop.shareImage, 'shop.shareImage')
+if (errors.length === shareErrorCount) {
+  const image = readFileSync(new URL('../public' + shop.shareImage, import.meta.url))
+  expect(image.length >= 24 && image.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))
+    && image.readUInt32BE(16) === 1200 && image.readUInt32BE(20) === 630,
+  'shop.shareImage needs a 1200 × 630 PNG.')
+}
 translated(shop.cover?.alt, 'shop.cover.alt', true)
 expect(languages.includes(shop.defaultLanguage), 'shop.defaultLanguage must be one of ' + languages.join(', ') + '.')
 for (const key of ['background', 'surface', 'ink', 'muted', 'accent', 'accentSoft', 'outline', 'heroAccent', 'heroShade', 'footer', 'footerInk']) {
@@ -73,7 +93,13 @@ if (shop.email) expect(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(shop.email), 'shop.emai
 if (shop.mapsUrl) expect(/^https:\/\//i.test(shop.mapsUrl), 'shop.mapsUrl needs an HTTPS URL.')
 expect(Array.isArray(shop.socials), 'shop.socials needs an array.')
 for (const link of Array.isArray(shop.socials) ? shop.socials : []) {
-  expect(link.platform?.trim() && /^https:\/\//i.test(link.url), 'Each social link needs a platform and an HTTPS URL.')
+  expect(link.platform?.trim() && httpsUrl(link.url), 'Each social link needs a platform and an HTTPS URL.')
+  if (httpsUrl(link.url)) {
+    const url = new URL(link.url)
+    if (['instagram.com', 'facebook.com'].includes(url.hostname.replace(/^www\./, '')) && url.pathname === '/') {
+      console.warn('Placeholder social link: ' + link.platform + ' points to the platform homepage.')
+    }
+  }
 }
 
 const categories = Array.isArray(menu.categories) ? menu.categories : []
@@ -99,11 +125,17 @@ for (const item of items) {
   if (item.variants !== undefined) {
     expect(Array.isArray(item.variants), label + ' variants must be an array.')
     if (Array.isArray(item.variants) && item.variants.length) {
-      expect(item.price === Math.min(...item.variants.map((variant) => variant.price)),
+      expect(item.price === Math.min(...item.variants.map((variant) => variant?.price)),
         label + ' base price must be its lowest variant price.')
+      const variantNames = new Set()
       for (const [index, variant] of item.variants.entries()) {
-        translated(variant.name, label + ' variant ' + (index + 1))
-        price(variant.price, label + ' variant ' + (index + 1))
+        const variantLabel = label + ' variant ' + (index + 1)
+        translated(variant?.name, variantLabel)
+        price(variant?.price, variantLabel)
+        const name = variant?.name?.en
+        expect(!variantNames.has(name), variantLabel + ' has a duplicate name.')
+        variantNames.add(name)
+        if (variant?.image !== undefined) asset(variant.image, variantLabel + ' image', true)
       }
     }
   }

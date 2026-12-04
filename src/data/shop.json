@@ -60,7 +60,7 @@
   ],
   "hoursSummary": {
     "en": "Daily, 8 AM – 3 PM",
-    "my": "နေ့စဉ် နံနက် ၈ နာရီမှ နေ့လည် 3 နာရီအထိ",
+    "my": "နေ့စဉ် နံနက် ၈ နာရီမှ နေ့လည် ၃ နာရီအထိ",
     "zh-Hans": "每天 08:00 – 15:00"
   },
   "phone": {
@@ -92,5 +92,12 @@
     "heroShade": "#141414",
     "footer": "#191919",
     "footerInk": "#f3f2ee"
+  },
+  "siteUrl": "https://thedosecafe.netlify.app/",
+  "shareImage": "/images/the-dose-share-v2.png",
+  "seoDescription": {
+    "en": "Explore The Dose Coffee House menu in Mandalay, with coffee, matcha and tea prices in MMK.",
+    "my": "မန္တလေး The Dose Coffee House ရဲ့ ကော်ဖီ၊ မတ်ချာနဲ့ လက်ဖက်ရည် မီနူးနဲ့ ကျပ်ငွေဈေးနှုန်းတွေကို ကြည့်ပါ။",
+    "zh-Hans": "浏览曼德勒 The Dose Coffee House 菜单，查看咖啡、抹茶和茶饮的缅元价格。"
   }
 }
