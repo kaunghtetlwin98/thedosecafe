@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { Check, ChevronDown, ChevronUp, Clock3, Facebook, Globe2, Instagram, Mail, MapPin, Phone } from 'lucide-react'
+import { useState } from 'react'
+import { ChevronUp, Clock3, Facebook, Globe2, Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { languageOptions, localize } from '../data/ui.js'
 import { Modal } from './Modal.jsx'
 
@@ -12,44 +12,6 @@ export function ShopMark({ shop, language }) {
         <small>{localize(shop.brandLine, language)}</small>
       </span>
     </a>
-  )
-}
-
-function LanguageDropdown({ language, setLanguage, label }) {
-  const summary = useRef(null)
-  const current = languageOptions.find(({ id }) => id === language)
-
-  return (
-    <details className="language-dropdown"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !event.currentTarget.open) return
-        event.preventDefault()
-        summary.current.focus()
-        event.currentTarget.open = false
-      }}>
-      <summary ref={summary} aria-label={label + ' · ' + current.name}>
-        <Globe2 size={17} aria-hidden="true" />
-        <span lang={current.id}>{current.label}</span>
-        <ChevronDown size={13} aria-hidden="true" />
-      </summary>
-      <div className="language-dropdown-panel">
-        {languageOptions.map(({ id, name }) => (
-          <button key={id} type="button" lang={id} aria-pressed={id === language}
-            onClick={(event) => {
-              const dropdown = event.currentTarget.closest('details')
-              setLanguage(id)
-              summary.current.focus()
-              dropdown.open = false
-            }}>
-            <span>{name}</span>
-            {id === language && <Check size={16} aria-hidden="true" />}
-          </button>
-        ))}
-      </div>
-    </details>
   )
 }
 
@@ -71,7 +33,6 @@ export function Header({ shop, language, setLanguage, text, headerRef }) {
               </button>
             ))}
           </div>
-          <LanguageDropdown language={language} setLanguage={setLanguage} label={text.language} />
         </div>
       </div>
     </header>
