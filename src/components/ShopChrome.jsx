@@ -1,5 +1,7 @@
-import { Clock3, Facebook, Globe2, Instagram, Mail, MapPin, Phone } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Check, ChevronDown, ChevronUp, Clock3, Facebook, Globe2, Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { languageOptions, localize } from '../data/ui.js'
+import { Modal } from './Modal.jsx'
 
 export function ShopMark({ shop, language }) {
   return (
@@ -13,10 +15,48 @@ export function ShopMark({ shop, language }) {
   )
 }
 
-export function Header({ shop, language, setLanguage, text }) {
+function LanguageDropdown({ language, setLanguage, label }) {
+  const summary = useRef(null)
+  const current = languageOptions.find(({ id }) => id === language)
+
   return (
-    <header className="masthead" id="top">
-      <div className="container-shell flex items-center justify-between gap-3">
+    <details className="language-dropdown"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !event.currentTarget.open) return
+        event.preventDefault()
+        summary.current.focus()
+        event.currentTarget.open = false
+      }}>
+      <summary ref={summary} aria-label={label + ' · ' + current.name}>
+        <Globe2 size={17} aria-hidden="true" />
+        <span lang={current.id}>{current.label}</span>
+        <ChevronDown size={13} aria-hidden="true" />
+      </summary>
+      <div className="language-dropdown-panel">
+        {languageOptions.map(({ id, name }) => (
+          <button key={id} type="button" lang={id} aria-pressed={id === language}
+            onClick={(event) => {
+              const dropdown = event.currentTarget.closest('details')
+              setLanguage(id)
+              summary.current.focus()
+              dropdown.open = false
+            }}>
+            <span>{name}</span>
+            {id === language && <Check size={16} aria-hidden="true" />}
+          </button>
+        ))}
+      </div>
+    </details>
+  )
+}
+
+export function Header({ shop, language, setLanguage, text, headerRef }) {
+  return (
+    <header className="masthead" ref={headerRef}>
+      <div className="masthead-inner container-shell flex items-center justify-between gap-3">
         <ShopMark shop={shop} language={language} />
         <div className="header-actions flex items-center">
           <a className="visit-link inline-flex items-center gap-2" href="#visit">
@@ -31,6 +71,7 @@ export function Header({ shop, language, setLanguage, text }) {
               </button>
             ))}
           </div>
+          <LanguageDropdown language={language} setLanguage={setLanguage} label={text.language} />
         </div>
       </div>
     </header>
@@ -50,7 +91,7 @@ export function Hero({ shop, language }) {
           <div className="hero-location flex items-center gap-2">
             <MapPin size={15} aria-hidden="true" /> {localize(shop.shortAddress, language)}
           </div>
-          <h1 id="cafe-name">{localize(shop.wordmark, language)} <em>{localize(shop.nameAccent, language)}</em></h1>
+          <h1 id="cafe-name" lang='en'>{localize(shop.wordmark)} <em lang="en">{localize(shop.nameAccent)}</em></h1>
           <p>{localize(shop.tagline, language)}</p>
           <a href="#visit" className="hero-hours inline-flex items-center gap-2">
             <Clock3 size={16} aria-hidden="true" />
@@ -104,5 +145,41 @@ export function Footer({ shop, language, text }) {
         </div>
       </div>
     </footer>
+  )
+}
+
+export function FloatingActions({ shop, language, text, showTop }) {
+  const [phoneOrderOpen, setPhoneOrderOpen] = useState(false)
+
+  return (
+    <>
+      <div className="floating-actions">
+        {shop.phone && (
+          <button type="button" className="floating-button" aria-label={text.orderByPhone} title={text.orderByPhone}
+            aria-haspopup="dialog" onClick={() => setPhoneOrderOpen(true)}>
+            <Phone size={20} aria-hidden="true" />
+          </button>
+        )}
+        {showTop && (
+          <a href="#top" className="floating-button back-top" aria-label={text.top} title={text.top}>
+            <ChevronUp size={22} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+      {shop.phone && phoneOrderOpen && (
+        <Modal className="phone-dialog" titleId="phone-order-title" closeLabel={text.closeDialog}
+          onClose={() => setPhoneOrderOpen(false)}>
+          <div className="detail-content">
+            <div className="section-icon"><Phone size={22} aria-hidden="true" /></div>
+            <h2 id="phone-order-title">{text.orderByPhone}</h2>
+            <p>{localize(shop.hoursSummary, language)}</p>
+            <p className="phone-number" lang='en'>{shop.phone.display}</p>
+            <a className="phone-call inline-flex items-center justify-center gap-2" href={shop.phone.href}>
+              <Phone size={17} aria-hidden="true" /> {text.callNow}
+            </a>
+          </div>
+        </Modal>
+      )}
+    </>
   )
 }

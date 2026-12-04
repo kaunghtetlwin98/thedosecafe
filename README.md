@@ -1,4 +1,4 @@
-#The dose cafe
+# Ember & Oak Coffee
 
 A reusable static QR menu for cafés and coffee shops, built with React, Vite, Tailwind CSS, and Lucide. The sample café, its contact details, and its menu illustrate what customers see after scanning a QR code. Replace the sample details before publishing.
 
@@ -23,16 +23,16 @@ npm run preview  # Serve the most recent production build locally
 
 Make café changes in [`src/data/shop.json`](src/data/shop.json). Make menu changes in [`src/data/menu.json`](src/data/menu.json). The React components read both files at build time.
 
-Localized values use an object with `en` for English and `my` for Myanmar.
+Localized values use an object with `en` for English, `my` for Myanmar, and `zh-Hans` for Simplified Chinese.
 
 | Shop field | How to fill it |
 | --- | --- |
 | `name`, `wordmark`, `nameAccent`, `brandLine`, `tagline` | Provide the localized full café name, short wordmark, accent text, small brand label, and introduction. |
-| `logo`, `cover` | Place the logo and photos under `public/`. A file at `public/images/cover.webp` has the path `/images/cover.webp`. Set `cover.src` to the wide photo and optionally set `cover.mobile` to a crop for phones. If the cover conveys information, describe it in both languages in `cover.alt`. Use empty strings for a decorative cover. |
+| `logo`, `cover` | Place the logo and photos under `public/`. A file at `public/images/cover.webp` has the path `/images/cover.webp`. Set `cover.src` to the wide photo and optionally set `cover.mobile` to a crop for phones. If the cover conveys information, describe it in each language in `cover.alt`. Use empty strings for a decorative cover. |
 | `shortAddress`, `address`, `mapsUrl` | Enter the neighborhood or city, the full localized address, and an HTTPS directions link. |
 | `hoursSummary`, `hours` | Keep the short hours summary in sync with the detailed schedule. Each schedule entry has localized `days` and `time`. |
-| `phone`, `email`, `socials` | Supply the visible number in `phone.display` and the dialable, country-coded URI in `phone.href`, such as `tel:+959123456789`. Each social entry has a `platform` and its full HTTPS `url`. |
-| `theme`, `defaultLanguage` | Edit the CSS color values and set the initial language to `en` or `my`. Check that text, buttons, and status labels stay legible with the new palette. |
+| `phone`, `email`, `socials` | Supply the visible number in `phone.display` and the dialable, country-coded URI in `phone.href`, such as `tel:+959123456789`. The floating phone button uses this number and is shown only when `phone` is provided. Each social entry has a `platform` and its full HTTPS `url`. |
+| `theme`, `defaultLanguage` | Edit the CSS color values and set the initial language to `en`, `my`, or `zh-Hans`. Check that text, buttons, and status labels stay legible with the new palette. |
 
 ## Update the menu
 
@@ -42,7 +42,7 @@ The `categories` array defines category names and their navigation order. Give e
 | --- | --- |
 | `id` | Unique, stable ID such as `vanilla-latte`. |
 | `category` | ID of an entry in `categories`. |
-| `name` and `description` | Provide both `en` and `my` text. |
+| `name` and `description` | Provide `en`, `my`, and `zh-Hans` text. |
 | `price` | Base price as a number in MMK. Enter `6500` for `6,500 MMK`. If the item has variants, use the lowest variant price here. |
 | `image` | Public path to the item's WebP photo, such as `/images/vanilla-latte.webp`. |
 | `tags` | Use `bestSeller`, `signature`, or `new`, or an empty array. |
@@ -55,25 +55,26 @@ For a drink with multiple temperatures and sizes, add a variant for each combina
 {
   "id": "vanilla-latte",
   "category": "coffee",
-  "name": { "en": "Vanilla Latte", "my": "ဗနီလာလာတေး" },
+  "name": { "en": "Vanilla Latte", "my": "ဗနီလာလာတေး", "zh-Hans": "香草拿铁" },
   "description": {
     "en": "Espresso with milk and vanilla syrup.",
-    "my": "အက်စ်ပရက်ဆို၊ နို့နှင့် ဗနီလာအချိုရည်။"
+    "my": "အက်စ်ပရက်ဆို၊ နို့နှင့် ဗနီလာအချိုရည်။",
+    "zh-Hans": "意式浓缩咖啡加入牛奶和香草糖浆。"
   },
   "price": 6500,
   "image": "/images/vanilla-latte.webp",
   "tags": ["new"],
   "available": true,
   "variants": [
-    { "name": { "en": "Hot · Regular", "my": "ပူ · ပုံမှန်" }, "price": 6500 },
-    { "name": { "en": "Iced · Large", "my": "အေး · အကြီး" }, "price": 7500 }
+    { "name": { "en": "Hot · Regular", "my": "ပူ · ပုံမှန်", "zh-Hans": "热饮 · 标准杯" }, "price": 6500 },
+    { "name": { "en": "Iced · Large", "my": "အေး · အကြီး", "zh-Hans": "冰饮 · 大杯" }, "price": 7500 }
   ]
 }
 ```
 
 Export photos as WebP and keep them local. A square crop around 640 pixels wide works well for menu cards. Aim for 50 KB per item photo and 220 KB or less for the wide cover, using a smaller mobile cover where available. Preview the crops on mobile before publishing.
 
-Run `npm run check` after data edits. Verify both languages, search, availability, and any new price variants in the local preview. Commit the updated JSON and every new image together.
+Run `npm run check` after data edits. Verify all three languages, search, availability, and any new price variants in the local preview. Commit the updated JSON and every new image together.
 
 ## Deploy to Netlify
 
@@ -94,4 +95,4 @@ Encode the final `https://` menu URL in a static QR code and add the readable UR
 
 ## Sample assets
 
-The included drink and food photos are generated sample images. Replace them with photos of the items served at your café. DM Sans, Playfair Display, and Noto Sans Myanmar are self-hosted. Their licenses are included in `public/fonts/`.
+The included drink and food photos are generated sample images. Replace them with photos of the items served at your café. DM Sans, Playfair Display, and Noto Sans Myanmar are self-hosted. Simplified Chinese uses installed fonts where available and includes a local Noto Sans CJK SC subset for the sample menu. New characters can use the device's Chinese fonts. The font licenses are included in `public/fonts/`.

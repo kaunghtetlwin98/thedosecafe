@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronUp, Search } from 'lucide-react'
-import { Footer, Header, Hero } from './components/ShopChrome.jsx'
-import { ItemDialog, MenuControls, MenuSection } from './components/Menu.jsx'
+import { Search } from 'lucide-react'
+import { FloatingActions, Footer, Header, Hero } from './components/ShopChrome.jsx'
+import { MenuControls, MenuSection } from './components/Menu.jsx'
 import shop from './data/shop.json'
 import menu from './data/menu.json'
 import { localize, strings } from './data/ui.js'
@@ -43,10 +43,10 @@ function searchMenu(query) {
 export default function App() {
   const [language, setLanguage] = useState(getLanguage)
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState(null)
   const [active, setActive] = useState(menu.categories[0]?.id)
   const [showTop, setShowTop] = useState(false)
   const appRef = useRef(null)
+  const headerRef = useRef(null)
   const controlsRef = useRef(null)
   const text = strings[language]
   const sections = useMemo(() => searchMenu(query), [query])
@@ -62,15 +62,20 @@ export default function App() {
   }, [language])
 
   useEffect(() => {
+    const header = headerRef.current
     const controls = controlsRef.current
     const app = appRef.current
     const headings = sections.map(({ category }) => document.getElementById('menu-' + category.id))
     let frame = 0
     function update() {
+      const stickyHeight = header.offsetHeight + controls.offsetHeight
       let current = sections[0]?.category.id
       for (const heading of headings) {
-        if (heading.getBoundingClientRect().top > controls.offsetHeight + 45) break
+        if (heading.getBoundingClientRect().top > stickyHeight + 45) break
         current = heading.id.slice('menu-'.length)
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        current = sections.at(-1)?.category.id
       }
       setActive(current)
       setShowTop(window.scrollY > 460)
@@ -80,9 +85,11 @@ export default function App() {
       frame = requestAnimationFrame(update)
     }
     const observer = new ResizeObserver(() => {
+      app.style.setProperty('--header-height', header.offsetHeight + 'px')
       app.style.setProperty('--controls-height', controls.offsetHeight + 'px')
       onScroll()
     })
+    observer.observe(header)
     observer.observe(controls)
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -94,16 +101,16 @@ export default function App() {
   }, [sections])
 
   return (
-    <div className="app" ref={appRef} style={theme}>
+    <div className="app" id="top" ref={appRef} style={theme}>
       <a href="#menu-controls" className="skip-link">{text.skip}</a>
-      <Header shop={shop} language={language} setLanguage={setLanguage} text={text} />
+      <Header shop={shop} language={language} setLanguage={setLanguage} text={text} headerRef={headerRef} />
       <Hero shop={shop} language={language} />
       <MenuControls sections={sections} active={active} language={language} text={text}
         query={query} setQuery={setQuery} controlsRef={controlsRef} />
       <main className="container-shell menu-main" aria-label={text.menuTitle}>
         {sections.map(({ category, items }) => (
           <MenuSection key={category.id} category={category} items={items} language={language}
-            text={text} onSelect={setSelected} />
+            text={text} />
         ))}
         {!sections.length && (
           <div className="empty-state" role="status">
@@ -114,12 +121,7 @@ export default function App() {
         )}
       </main>
       <Footer shop={shop} language={language} text={text} />
-      {showTop && (
-        <a href="#top" className="back-top" aria-label={text.top} title={text.top}>
-          <ChevronUp size={22} aria-hidden="true" />
-        </a>
-      )}
-      {selected && <ItemDialog item={selected} language={language} text={text} onClose={() => setSelected(null)} />}
+      <FloatingActions shop={shop} language={language} text={text} showTop={showTop} />
     </div>
   )
 }

@@ -1,10 +1,11 @@
 import { readFileSync, statSync } from 'node:fs'
+import { languageOptions } from '../src/data/ui.js'
 
 const load = (file) => JSON.parse(readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8'))
 const shop = load('shop.json')
 const menu = load('menu.json')
 const errors = []
-const languages = ['en', 'my']
+const languages = languageOptions.map(({ id }) => id)
 const allowedTags = ['signature', 'bestSeller', 'new']
 
 function expect(condition, message) {
@@ -13,7 +14,7 @@ function expect(condition, message) {
 
 function translated(value, label, allowEmpty = false) {
   expect(languages.every((language) => typeof value?.[language] === 'string'
-    && (allowEmpty || value[language].trim())), label + ' needs en and my strings.')
+    && (allowEmpty || value[language].trim())), label + ' needs strings for ' + languages.join(', ') + '.')
 }
 
 function asset(path, label, webp = false) {
@@ -55,7 +56,7 @@ asset(shop.logo, 'shop.logo')
 asset(shop.cover?.src, 'shop.cover.src', true)
 if (shop.cover?.mobile) asset(shop.cover.mobile, 'shop.cover.mobile', true)
 translated(shop.cover?.alt, 'shop.cover.alt', true)
-expect(languages.includes(shop.defaultLanguage), 'shop.defaultLanguage must be en or my.')
+expect(languages.includes(shop.defaultLanguage), 'shop.defaultLanguage must be one of ' + languages.join(', ') + '.')
 for (const key of ['background', 'surface', 'ink', 'muted', 'accent', 'accentSoft', 'outline', 'heroAccent', 'heroShade', 'footer', 'footerInk']) {
   expect(/^#[0-9a-f]{6}$/i.test(shop.theme?.[key] ?? ''), 'shop.theme.' + key + ' needs a six-digit hex color.')
 }

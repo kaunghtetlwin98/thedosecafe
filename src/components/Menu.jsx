@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Coffee, Croissant, CupSoda, Leaf, Plus, Search, Sparkles, Utensils, Wheat, Wine, X } from 'lucide-react'
+import { Coffee, Croissant, CupSoda, Leaf, Search, Sparkles, Utensils, Wheat, Wine, X } from 'lucide-react'
 import { formatPrice, localize } from '../data/ui.js'
 
 const categoryIcons = {
@@ -58,14 +58,14 @@ export function MenuControls({ sections, active, language, text, query, setQuery
   )
 }
 
-function ItemImage({ item, eager = false }) {
+function ItemImage({ item }) {
   const [failed, setFailed] = useState(false)
   return (
     <div className="item-image">
-      {failed ? (
+      {failed || !item.image ? (
         <Coffee size={34} aria-hidden="true" />
       ) : (
-        <img src={item.image} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async"
+        <img src={item.image} alt="" loading="lazy" decoding="async"
           width="640" height="400" onError={() => setFailed(true)} />
       )}
     </div>
@@ -86,32 +86,43 @@ function Price({ amount, language, text }) {
   return <span className="price">{formatPrice(amount, language)} <span>{text.currency}</span></span>
 }
 
-function MenuCard({ item, language, text, onSelect }) {
+function MenuCard({ item, language, text }) {
+  const [temperature, setTemperature] = useState('Iced')
+  const temperatures = item.variants?.filter(({ name }) => ['Hot', 'Iced'].includes(name.en)) ?? []
+  const chosen = temperatures.find(({ name }) => name.en === temperature) ?? temperatures[0]
+  const shown = temperatures.length > 1 ? chosen : { image: chosen?.image ?? item.image }
   const name = localize(item.name, language)
   const variablePrice = item.variants?.some((variant) => variant.price !== item.price)
   return (
     <article className={'menu-card ' + (item.available ? '' : 'sold-out')}>
-      <ItemImage item={item} />
-      <div className="card-content">
+      <div className="card-images">
+        <ItemImage key={shown.image} item={shown} />
         <ItemTags item={item} text={text} />
+      </div>
+      <div className="card-content">
+        {temperatures.length > 0 && (
+          <div className="temperature-options" role="group" aria-label={name}>
+            {temperatures.map((variant) => {
+              const option = variant.name.en
+              return <button key={option} type="button" aria-pressed={chosen?.name.en === option}
+                onClick={() => setTemperature(option)}>
+                {localize(variant.name, language)}
+              </button>
+            })}
+          </div>
+        )}
         <h3>{name}</h3>
         <p>{localize(item.description, language)}</p>
-        <div className="card-bottom flex items-center justify-between gap-2">
-          <div>
-            {variablePrice && <span className="from-price">{text.from} </span>}
-            <Price amount={item.price} language={language} text={text} />
-          </div>
-          <button type="button" className="item-open" onClick={() => onSelect(item)}
-            aria-haspopup="dialog" aria-label={text.details + ' ' + name}>
-            <Plus size={17} aria-hidden="true" />
-          </button>
+        <div className="card-bottom">
+          {variablePrice && <span className="from-price">{text.from} </span>}
+          <Price amount={item.price} language={language} text={text} />
         </div>
       </div>
     </article>
   )
 }
 
-export function MenuSection({ category, items, language, text, onSelect }) {
+export function MenuSection({ category, items, language, text }) {
   const Icon = categoryIcons[category.id] ?? Coffee
   const headingId = 'heading-' + category.id
   return (
@@ -124,51 +135,8 @@ export function MenuSection({ category, items, language, text, onSelect }) {
         </div>
       </div>
       <div className="item-grid grid">
-        {items.map((item) => <MenuCard key={item.id} item={item} language={language} text={text} onSelect={onSelect} />)}
+        {items.map((item) => <MenuCard key={item.id} item={item} language={language} text={text} />)}
       </div>
     </section>
-  )
-}
-
-export function ItemDialog({ item, language, text, onClose }) {
-  const dialog = useRef(null)
-  useEffect(() => {
-    const element = dialog.current
-    if (!element.open) element.showModal()
-  }, [])
-
-  return (
-    <dialog className="item-dialog" aria-labelledby="detail-title" ref={dialog} onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close()
-      }}>
-      <div className="dialog-content">
-        <ItemImage item={item} eager />
-        <button type="button" className="dialog-close" autoFocus aria-label={text.close}
-          onClick={() => dialog.current.close()}>
-          <X size={22} aria-hidden="true" />
-        </button>
-        <div className="detail-content">
-          <ItemTags item={item} text={text} />
-          <h2 id="detail-title">{localize(item.name, language)}</h2>
-          <p>{localize(item.description, language)}</p>
-          {item.variants?.length ? (
-            <div className="detail-options">
-              <h3>{text.options}</h3>
-              <dl>
-                {item.variants.map(({ name, price }, index) => (
-                  <div key={index} className="flex items-center justify-between gap-3">
-                    <dt>{localize(name, language)}</dt>
-                    <dd><Price amount={price} language={language} text={text} /></dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ) : (
-            <div className="detail-options"><Price amount={item.price} language={language} text={text} /></div>
-          )}
-        </div>
-      </div>
-    </dialog>
   )
 }

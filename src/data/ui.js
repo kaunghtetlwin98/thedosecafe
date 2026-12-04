@@ -7,6 +7,7 @@ export const strings = {
     options: 'Options & prices', bestSeller: 'Best Seller', signature: 'Signature',
     new: 'New', soldOut: 'Sold Out', top: 'Back to top', hours: 'Opening hours',
     address: 'Find us', contact: 'Contact', directions: 'Get directions', socials: 'Social media',
+    orderByPhone: 'Order by phone', callNow: 'Call now', closeDialog: 'Close',
     menuTitle: 'Menu',
   },
   my: {
@@ -17,13 +18,26 @@ export const strings = {
     options: 'ရွေးချယ်စရာများနှင့် ဈေးနှုန်းများ', bestSeller: 'ရောင်းအားအကောင်းဆုံး', signature: 'ဆိုင်၏အထူးမီနူး',
     new: 'အသစ်', soldOut: 'ကုန်သွားပါပြီ', top: 'အပေါ်သို့ ပြန်သွားရန်', hours: 'ဆိုင်ဖွင့်ချိန်',
     address: 'ဆိုင်လိပ်စာ', contact: 'ဆက်သွယ်ရန်', directions: 'လမ်းညွှန် ကြည့်ရန်', socials: 'လူမှုကွန်ရက်',
+    orderByPhone: 'ဖုန်းဖြင့် မှာယူရန်', callNow: 'ဖုန်းခေါ်ရန်', closeDialog: 'ပိတ်ရန်',
     menuTitle: 'မီနူး',
+  },
+  'zh-Hans': {
+    skip: '跳转到菜单', language: '菜单语言', menu: '菜单分类',
+    visit: '到店信息', search: '搜索菜单', searchPlaceholder: '搜索菜单…',
+    clear: '清除搜索', empty: '未找到相关菜品', tryAgain: '请换个名称、食材或分类试试。',
+    from: '起价', currency: 'MMK', details: '查看详情', close: '关闭详情',
+    options: '规格与价格', bestSeller: '热卖', signature: '招牌',
+    new: '新品', soldOut: '已售罄', top: '返回顶部', hours: '营业时间',
+    address: '门店地址', contact: '联系我们', directions: '获取路线', socials: '社交媒体',
+    orderByPhone: '电话点单', callNow: '立即拨打', closeDialog: '关闭',
+    menuTitle: '菜单',
   },
 }
 
 export const languageOptions = [
   { id: 'en', label: 'EN', name: 'English' },
   { id: 'my', label: 'မြန်မာ', name: 'မြန်မာ' },
+  { id: 'zh-Hans', label: '中文', name: '简体中文' },
 ]
 
 export function localize(value, language) {
@@ -33,6 +47,7 @@ export function localize(value, language) {
 const priceFormats = {
   en: new Intl.NumberFormat('en'),
   my: new Intl.NumberFormat('my-MM', { numberingSystem: 'mymr' }),
+  'zh-Hans': new Intl.NumberFormat('zh-CN', { numberingSystem: 'latn', useGrouping: true }),
 }
 
 export function formatPrice(price, language) {

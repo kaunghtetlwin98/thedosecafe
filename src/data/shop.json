@@ -1,61 +1,96 @@
 {
   "name": {
     "en": "the dose",
-    "my": "the dose"
+    "my": "the dose",
+    "zh-Hans": "the dose"
   },
   "wordmark": {
     "en": "the dose",
-    "my": "the dose"
+    "my": "the dose",
+    "zh-Hans": "the dose"
   },
   "nameAccent": {
-    "en": "Coffee",
-    "my": "ကော်ဖီ"
+    "en": "COFFEE HOUSE",
+    "my": "COFFEE HOUSE",
+    "zh-Hans": "COFFEE HOUSE"
   },
   "brandLine": {
     "en": "COFFEE HOUSE",
-    "my": "ကော်ဖီဆိုင်"
+    "my": "COFFEE HOUSE",
+    "zh-Hans": "COFFEE HOUSE"
   },
   "tagline": {
-    "en": "YOUR DAILY DOSE OF HAPPINESSS",
-    "my": "သင့်အတွက် နေ့စဉ်ပျော်ရွှင်မှုလေးတစ်ခွက်ကို ခံစားလိုက်ပါ။"
+    "en": "YOUR DAILY DOSE OF HAPPINESS",
+    "my": "သင့်အတွက် နေ့စဉ်ပျော်ရွှင်မှုလေးတစ်ခွက်ကို ခံစားလိုက်ပါ",
+    "zh-Hans": "你的每日一剂快乐"
   },
   "logo": "/images/logo.svg",
   "cover": {
     "src": "/images/cover.webp",
     "mobile": "/images/cover-mobile.webp",
-    "alt": { "en": "", "my": "" }
+    "alt": {
+      "en": "",
+      "my": "",
+      "zh-Hans": ""
+    }
   },
-  "shortAddress": { "en": "Bahan, Yangon", "my": "ဗဟန်း၊ ရန်ကုန်" },
+  "shortAddress": {
+    "en": "Mandalay, Maha Aung Myay Jade Market",
+    "my": "မဟာအောင်မြေကျောက်ဝိုင်း၊ မန္တလေး။",
+    "zh-Hans": "马哈昂梅翡翠市场"
+  },
   "address": {
-    "en": "28 Sayar San Road, Bahan Township, Yangon, Myanmar",
-    "my": "အမှတ် ၂၈၊ ဆရာစံလမ်း၊ ဗဟန်းမြို့နယ်၊ ရန်ကုန်၊ မြန်မာ"
+    "en": "Room 3, Building 31, Maha Aung Myay Jade Market",
+    "my": "မန္တလေးမြို့၊ မဟာအောင်မြေကျောက်ဝိုင်း၊ အဆောင်နံပတ်(၃၁)၊ အခန်းနံပတ်(၃)",
+    "zh-Hans": "马哈昂梅翡翠市场，31号楼，3号房"
   },
   "hours": [
     {
-      "days": { "en": "Monday–Sunday", "my": "တနင်္လာမှ တနင်္ဂနွေအထိ" },
-      "time": { "en": "8:00 AM – 8:00 PM", "my": "နံနက် ၈:၀၀ – ည ၈:၀၀" }
+      "days": {
+        "en": "Monday–Sunday",
+        "my": "တနင်္လာမှ တနင်္ဂနွေအထိ",
+        "zh-Hans": "周一至周日"
+      },
+      "time": {
+        "en": "8:00 AM – 3:00 PM",
+        "my": "နံနက် ၈:၀၀ – နေ့လည် ၃:၀၀",
+        "zh-Hans": "08:00 – 15:00"
+      }
     }
   ],
-  "hoursSummary": { "en": "Daily, 8 AM – 8 PM", "my": "နေ့စဉ် နံနက် ၈ နာရီမှ ည ၈ နာရီအထိ" },
-  "phone": { "display": "+95 9 000 000 000", "href": "tel:+959000000000" },
-  "email": "hello@emberandoak.example",
-  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sayar+San+Road%2C+Bahan%2C+Yangon",
+  "hoursSummary": {
+    "en": "Daily, 8 AM – 3 PM",
+    "my": "နေ့စဉ် နံနက် ၈ နာရီမှ နေ့လည် 3 နာရီအထိ",
+    "zh-Hans": "每天 08:00 – 15:00"
+  },
+  "phone": {
+    "display": "+95 9680500262",
+    "href": "tel:+959680500262"
+  },
+  "email": "thedosecoffeehouse@gmail.com",
+  "mapsUrl": "https://maps.app.goo.gl/r25BEhxBKxV9LaLp7",
   "socials": [
-    { "platform": "Instagram", "url": "https://www.instagram.com/" },
-    { "platform": "Facebook", "url": "https://www.facebook.com/" }
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/"
+    }
   ],
   "defaultLanguage": "en",
   "theme": {
-    "background": "#f8f5ef",
-    "surface": "#fffcf8",
-    "ink": "#2c211a",
-    "muted": "#66564b",
-    "accent": "#763e2d",
-    "accentSoft": "#eee0d5",
-    "outline": "#e3d8cb",
-    "heroAccent": "#f0c59d",
-    "heroShade": "#26170f",
-    "footer": "#302119",
-    "footerInk": "#f7eae0"
+    "background": "#f3f2ee",
+    "surface": "#fcfbf8",
+    "ink": "#171717",
+    "muted": "#55534f",
+    "accent": "#262626",
+    "accentSoft": "#e9e7e2",
+    "outline": "#d5d3ce",
+    "heroAccent": "#f2eee6",
+    "heroShade": "#141414",
+    "footer": "#191919",
+    "footerInk": "#f3f2ee"
   }
 }
