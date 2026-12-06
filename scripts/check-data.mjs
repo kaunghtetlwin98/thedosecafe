@@ -93,12 +93,16 @@ if (shop.email) expect(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(shop.email), 'shop.emai
 if (shop.mapsUrl) expect(/^https:\/\//i.test(shop.mapsUrl), 'shop.mapsUrl needs an HTTPS URL.')
 expect(Array.isArray(shop.socials), 'shop.socials needs an array.')
 for (const link of Array.isArray(shop.socials) ? shop.socials : []) {
-  expect(link.platform?.trim() && httpsUrl(link.url), 'Each social link needs a platform and an HTTPS URL.')
-  if (httpsUrl(link.url)) {
+  expect(typeof link.platform === 'string' && link.platform.trim(), 'Each social entry needs a platform name.')
+  if (link.url === undefined) {
+    console.warn('Missing social profile URL: ' + link.platform + ' is shown as text.')
+  } else if (httpsUrl(link.url)) {
     const url = new URL(link.url)
     if (['instagram.com', 'facebook.com'].includes(url.hostname.replace(/^www\./, '')) && url.pathname === '/') {
       console.warn('Placeholder social link: ' + link.platform + ' points to the platform homepage.')
     }
+  } else {
+    errors.push('The social profile URL for ' + link.platform + ' must use HTTPS.')
   }
 }
 
@@ -118,7 +122,7 @@ for (const item of items) {
   translated(item.name, label + ' name')
   translated(item.description, label + ' description')
   price(item.price, label)
-  asset(item.image, label + ' image', true)
+  if (item.image !== undefined) asset(item.image, label + ' image', true)
   expect(typeof item.available === 'boolean', label + ' needs boolean availability.')
   expect(Array.isArray(item.tags) && new Set(item.tags).size === item.tags.length
     && item.tags.every((tag) => allowedTags.includes(tag)), label + ' has invalid or duplicate tags.')

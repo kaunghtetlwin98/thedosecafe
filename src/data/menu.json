@@ -1,12 +1,22 @@
 {
   "categories": [
     {
+      "id": "signature",
+      "name": {
+        "en": "Signature",
+        "my": "ဆိုင်အထူးမီနူး",
+        "zh-Hans": "招牌"
+      },
+      "icon": "sparkles"
+    },
+    {
       "id": "black-coffee",
       "name": {
         "en": "Black Coffee",
         "my": "ဘလက် ကော်ဖီ",
         "zh-Hans": "黑咖啡"
-      }
+      },
+      "icon": "coffee"
     },
     {
       "id": "milk-beverages",
@@ -14,7 +24,8 @@
         "en": "Milk Beverages",
         "my": "နွားနို့ပါဝင်သော ကော်ဖီ",
         "zh-Hans": "奶香饮品"
-      }
+      },
+      "icon": "milk"
     },
     {
       "id": "flavored",
@@ -22,7 +33,8 @@
         "en": "Flavored",
         "my": "အရသာပါဝင်သော ကော်ဖီ",
         "zh-Hans": "风味咖啡"
-      }
+      },
+      "icon": "bean"
     },
     {
       "id": "matcha",
@@ -30,7 +42,8 @@
         "en": "Matcha",
         "my": "မာချာ",
         "zh-Hans": "抹茶"
-      }
+      },
+      "icon": "leaf"
     },
     {
       "id": "non-coffee",
@@ -38,7 +51,8 @@
         "en": "Non-Coffee",
         "my": "အအေး",
         "zh-Hans": "非咖啡饮品"
-      }
+      },
+      "icon": "cup-soda"
     }
   ],
   "items": [
@@ -331,7 +345,7 @@
     },
     {
       "id": "sweet-bloom-latte",
-      "category": "milk-beverages",
+      "category": "signature",
       "name": {
         "en": "Sweet Bloom Latte",
         "my": "ဆွိဘလွန်း လတ်တေး",
@@ -418,6 +432,15 @@
       "variants": [
         {
           "name": {
+            "en": "Hot",
+            "my": "အပူ",
+            "zh-Hans": "热饮"
+          },
+          "price": 12000,
+          "image": "/images/hotcaramellatte.webp"
+        },
+        {
+          "name": {
             "en": "Iced",
             "my": "အအေး",
             "zh-Hans": "冰饮"
@@ -453,6 +476,15 @@
           },
           "price": 10000,
           "image": "/images/hotmacha.webp"
+        },
+        {
+          "name": {
+            "en": "Iced",
+            "my": "အအေး",
+            "zh-Hans": "冰饮"
+          },
+          "price": 10000,
+          "image": "/images/icedmatchalatte.webp"
         }
       ]
     },

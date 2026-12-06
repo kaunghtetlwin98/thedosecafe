@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronUp, Clock3, Facebook, Globe2, Instagram, Mail, MapPin, Phone } from 'lucide-react'
+import { ChevronUp, Clock3, Facebook, Globe2, Mail, MapPin, Music2, Phone } from 'lucide-react'
 import { languageOptions, localize } from '../data/ui.js'
 import { Modal } from './Modal.jsx'
 
@@ -40,6 +40,8 @@ export function Header({ shop, language, setLanguage, text, headerRef }) {
 }
 
 export function Hero({ shop, language }) {
+  const { headline = shop.tagline, location = shop.shortAddress } = shop.hero ?? {}
+
   return (
     <section className="hero container-shell" aria-labelledby="cafe-name">
       <div className="hero-inner">
@@ -49,11 +51,11 @@ export function Hero({ shop, language }) {
             fetchPriority="high" decoding="async" />
         </picture>
         <div className="hero-content relative">
-          <div className="hero-location flex items-center gap-2">
-            <MapPin size={15} aria-hidden="true" /> {localize(shop.shortAddress, language)}
-          </div>
-          <h1 id="cafe-name" lang='en'>{localize(shop.wordmark)} <em lang="en">{localize(shop.nameAccent)}</em></h1>
-          <p>{localize(shop.tagline, language)}</p>
+          <h1 id="cafe-name" className="hero-headline">{localize(headline, language)}</h1>
+          <p className="hero-location">
+            <MapPin size={15} aria-hidden="true" />
+            <span>{localize(location, language)}</span>
+          </p>
           <a href="#visit" className="hero-hours inline-flex items-center gap-2">
             <Clock3 size={16} aria-hidden="true" />
             {localize(shop.hoursSummary, language)}
@@ -64,45 +66,63 @@ export function Hero({ shop, language }) {
   )
 }
 
-const socialIcons = { Instagram, Facebook }
+const socialIcons = { TikTok: Music2, Facebook }
 
 export function Footer({ shop, language, text }) {
   return (
     <footer id="visit" className="site-footer" aria-labelledby="visit-title">
-      <div className="container-shell footer-grid grid">
-        <div>
-          <ShopMark shop={shop} language={language} />
-          <h2 id="visit-title">{text.visit}</h2>
+      <div className="container-shell">
+        <div className="footer-intro">
+          <h2 id="visit-title" lang="en">
+            the dose <span>COFFEEHOUSE</span>
+          </h2>
           <p>{localize(shop.tagline, language)}</p>
         </div>
-        <div>
-          <h3><Clock3 aria-hidden="true" size={17} /> {text.hours}</h3>
-          <dl>
-            {shop.hours.map((entry, index) => (
-              <div key={index}>
-                <dt>{localize(entry.days, language)}</dt>
-                <dd>{localize(entry.time, language)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div>
-          <h3><MapPin aria-hidden="true" size={17} /> {text.address}</h3>
-          <address>{localize(shop.address, language)}</address>
-          {shop.mapsUrl && <a href={shop.mapsUrl}>{text.directions}</a>}
-        </div>
-        <div>
-          <h3><Phone aria-hidden="true" size={17} /> {text.contact}</h3>
-          {shop.phone && <a className="contact-link" href={shop.phone.href}>{shop.phone.display}</a>}
-          {shop.email && <a className="contact-link" href={'mailto:' + shop.email}><Mail size={14} aria-hidden="true" /> {shop.email}</a>}
-          {!!shop.socials.length && (
-            <ul className="social-links flex flex-wrap" aria-label={text.socials}>
+        <div className="footer-grid grid">
+          <div>
+            <h3><Clock3 aria-hidden="true" size={17} /> {text.hours}</h3>
+            <dl>
+              {shop.hours.map((entry, index) => (
+                <div key={index}>
+                  <dt>{localize(entry.days, language)}</dt>
+                  <dd>{localize(entry.time, language)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3><MapPin aria-hidden="true" size={17} /> {text.address}</h3>
+            <address>{localize(shop.address, language)}</address>
+            {shop.mapsUrl && <a href={shop.mapsUrl}>{text.directions}</a>}
+          </div>
+          <div className="footer-contact">
+            <h3><Phone aria-hidden="true" size={17} /> {text.contact}</h3>
+            <div className="footer-contact-actions">
+              {shop.phone && (
+                <a className="contact-link" href={shop.phone.href} aria-label={text.callNow + ' ' + shop.phone.display}>
+                  <Phone size={17} aria-hidden="true" />
+                  <span className="contact-label">{shop.phone.display}</span>
+                </a>
+              )}
+              {shop.email && (
+                <a className="contact-link" href={'mailto:' + shop.email} aria-label={shop.email}>
+                  <Mail size={17} aria-hidden="true" />
+                  <span className="contact-label">{shop.email}</span>
+                </a>
+              )}
               {shop.socials.map(({ platform, url }) => {
                 const Icon = socialIcons[platform]
-                return <li key={platform}><a href={url}>{Icon && <Icon size={15} aria-hidden="true" />}{platform}</a></li>
+                const label = <>{Icon && <Icon size={17} aria-hidden="true" />}<span className={Icon ? 'contact-label' : undefined}>{platform}</span></>
+                return url
+                  ? <a key={platform} className="footer-social" href={url} aria-label={platform}>{label}</a>
+                  : <span key={platform} className="footer-social">{label}</span>
               })}
-            </ul>
-          )}
+            </div>
+          </div>
+        </div>
+        <div className="footer-credit" lang="en">
+          <p>© 2026 the dose coffeehouse</p>
+          <p>digital menu by mikey</p>
         </div>
       </div>
     </footer>

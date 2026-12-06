@@ -71,8 +71,8 @@
   "mapsUrl": "https://maps.app.goo.gl/r25BEhxBKxV9LaLp7",
   "socials": [
     {
-      "platform": "Instagram",
-      "url": "https://www.instagram.com/"
+      "platform": "TikTok",
+      "url": "https://www.tiktok.com/@the.dose.coffee"
     },
     {
       "platform": "Facebook",
@@ -96,8 +96,8 @@
   "siteUrl": "https://thedosecafe.netlify.app/",
   "shareImage": "/images/the-dose-share-v2.png",
   "seoDescription": {
-    "en": "Explore The Dose Coffee House menu in Mandalay, with coffee, matcha and tea prices in MMK.",
-    "my": "မန္တလေး The Dose Coffee House ရဲ့ ကော်ဖီ၊ မတ်ချာနဲ့ လက်ဖက်ရည် မီနူးနဲ့ ကျပ်ငွေဈေးနှုန်းတွေကို ကြည့်ပါ။",
+    "en": "Explore the dose coffeehouse menu in Mandalay.",
+    "my": "မန္တလေးမြို့က the dose coffeehouse ရဲ့ ကော်ဖီ မီနူးတွေကို ကြည့်ပါ။",
     "zh-Hans": "浏览曼德勒 The Dose Coffee House 菜单，查看咖啡、抹茶和茶饮的缅元价格。"
   }
 }

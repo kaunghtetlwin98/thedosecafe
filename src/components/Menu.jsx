@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Coffee, Croissant, CupSoda, Leaf, Search, Sparkles, Utensils, Wheat, Wine, X } from 'lucide-react'
+import { Bean, Coffee, Croissant, CupSoda, Leaf, Milk, Search, Sparkles, Utensils, Wheat, Wine, X } from 'lucide-react'
 import { formatPrice, localize } from '../data/ui.js'
 
 const categoryIcons = {
+  sparkles: Sparkles,
+  milk: Milk,
+  bean: Bean,
+  leaf: Leaf,
+  'cup-soda': CupSoda,
   signature: Sparkles,
   coffee: Coffee,
   'non-coffee': CupSoda,
@@ -11,6 +16,12 @@ const categoryIcons = {
   bakery: Croissant,
   snacks: Wheat,
   'main-course': Utensils,
+}
+
+function CategoryIcon({ category, size }) {
+  const key = category.icon ?? category.id
+  const Icon = Object.hasOwn(categoryIcons, key) ? categoryIcons[key] : Coffee
+  return <Icon size={size} aria-hidden="true" />
 }
 
 export function MenuControls({ sections, active, language, text, query, setQuery, controlsRef }) {
@@ -35,7 +46,7 @@ export function MenuControls({ sections, active, language, text, query, setQuery
           {sections.map(({ category }) => (
             <a key={category.id} href={'#menu-' + category.id}
               aria-current={active === category.id ? 'location' : undefined}>
-              {category.id === 'signature' && <Sparkles size={15} aria-hidden="true" />}
+              <CategoryIcon category={category} size={15} />
               {localize(category.name, language)}
             </a>
           ))}
@@ -123,12 +134,11 @@ function MenuCard({ item, language, text }) {
 }
 
 export function MenuSection({ category, items, language, text }) {
-  const Icon = categoryIcons[category.id] ?? Coffee
   const headingId = 'heading-' + category.id
   return (
     <section className="menu-section" id={'menu-' + category.id} aria-labelledby={headingId}>
       <div className="section-heading flex items-center">
-        <div className="section-icon"><Icon size={23} aria-hidden="true" /></div>
+        <div className="section-icon"><CategoryIcon category={category} size={23} /></div>
         <div>
           <h2 id={headingId}>{localize(category.name, language)}</h2>
           {category.description && <p>{localize(category.description, language)}</p>}
