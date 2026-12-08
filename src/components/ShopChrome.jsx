@@ -8,12 +8,65 @@ import {
   MapPin,
   Music2,
   Phone,
+  ScanLine,
 } from 'lucide-react'
 import {
   languageOptions,
   localize,
 } from '../data/ui.js'
 import { Modal } from './Modal.jsx'
+
+function WeChatMark({ size = 20 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M11.4 2.9c-4.7 0-8.5 2.9-8.5 6.5 0 1.8 1.1 3.5 2.9 4.6L5 17.2l3.7-1.7c.9.3 1.8.4 2.8.4 4.7 0 8.5-2.9 8.5-6.5s-3.9-6.5-8.6-6.5Z"
+      />
+      <path
+        fill="currentColor"
+        d="M16.5 11.1c-3.2 0-5.8 1.9-5.8 4.3s2.6 4.3 5.8 4.3c.7 0 1.4-.1 2-.3l2.2 1.2-.5-2.2c1.3-.8 2.1-1.8 2.1-3 0-2.4-2.6-4.3-5.8-4.3Z"
+      />
+      <g fill="var(--accent, #262626)">
+        <circle cx="8.1" cy="8.7" r=".8" />
+        <circle cx="13" cy="8.7" r=".8" />
+        <circle cx="15" cy="15.3" r=".55" />
+        <circle cx="18" cy="15.3" r=".55" />
+      </g>
+    </svg>
+  )
+}
+
+function WeChatQr({ src, alt, placeholder }) {
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <div className="wechat-qr-frame">
+      {failed ? (
+        <div className="wechat-qr-placeholder" role="img" aria-label={alt}>
+          <WeChatMark size={44} />
+          <span>{placeholder}</span>
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          width="480"
+          height="480"
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  )
+}
 
 export function ShopMark({ shop, language }) {
   return (
@@ -288,9 +341,12 @@ export function FloatingActions({
 }) {
   const [phoneOrderOpen, setPhoneOrderOpen] =
     useState(false)
+  const [wechatOpen, setWechatOpen] = useState(false)
 
   const [phoneOrigin, setPhoneOrigin] = useState(null)
+  const [wechatOrigin, setWechatOrigin] = useState(null)
   const phoneButton = useRef(null)
+  const wechatButton = useRef(null)
 
   function openPhoneDialog() {
     const bounds =
@@ -311,9 +367,42 @@ export function FloatingActions({
     setPhoneOrderOpen(true)
   }
 
+  function openWechatDialog() {
+    const bounds = wechatButton.current?.getBoundingClientRect()
+
+    setWechatOrigin(
+      bounds
+        ? {
+            x: bounds.left + bounds.width / 2,
+            y: bounds.top + bounds.height / 2,
+          }
+        : { x: window.innerWidth - 40, y: window.innerHeight - 155 },
+    )
+
+    setWechatOpen(true)
+  }
+
   return (
     <>
       <div className="floating-actions">
+        {shop.wechat?.qrImage && (
+          <button
+            ref={wechatButton}
+            type="button"
+            className={
+              'floating-button wechat-floating-button ' +
+              (wechatOpen ? 'is-open' : '')
+            }
+            aria-label={text.wechat}
+            title={text.wechat}
+            aria-haspopup="dialog"
+            aria-expanded={wechatOpen}
+            onClick={openWechatDialog}
+          >
+            <WeChatMark />
+          </button>
+        )}
+
         {shop.phone && (
           <button
             ref={phoneButton}
@@ -343,6 +432,32 @@ export function FloatingActions({
           </a>
         )}
       </div>
+
+      {shop.wechat?.qrImage && wechatOpen && (
+        <Modal
+          className="wechat-dialog"
+          titleId="wechat-connect-title"
+          closeLabel={text.closeDialog}
+          origin={wechatOrigin}
+          onClose={() => setWechatOpen(false)}
+        >
+          <div className="wechat-content">
+            <div className="wechat-badge">
+              <WeChatMark size={34} />
+            </div>
+            <p className="wechat-description">{text.wechatDescription}</p>
+            <WeChatQr
+              src={shop.wechat.qrImage}
+              alt={text.wechatQrAlt}
+              placeholder={text.wechatQrPlaceholder}
+            />
+            <div className="wechat-scan-label">
+              <ScanLine size={19} aria-hidden="true" />
+              <span>{text.wechatScan}</span>
+            </div>
+          </div>
+        </Modal>
+      )}
 
       {shop.phone && phoneOrderOpen && (
         <Modal

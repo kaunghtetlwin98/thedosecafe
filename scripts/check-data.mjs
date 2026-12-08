@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { languageOptions } from '../src/data/ui.js'
 
 const load = (file) => JSON.parse(readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8'))
@@ -88,6 +88,18 @@ for (const [index, entry] of (Array.isArray(shop.hours) ? shop.hours : []).entri
 if (shop.phone) {
   expect(typeof shop.phone.display === 'string' && /^tel:\+?[0-9]+$/.test(shop.phone.href),
     'shop.phone needs a display string and tel: URL.')
+}
+if (shop.wechat) {
+  const qrPath = shop.wechat.qrImage
+  const safeQrPath = typeof qrPath === 'string'
+    && /^\/images\/[\w.-]+(?:\/[\w.-]+)*\.webp$/i.test(qrPath)
+    && !qrPath.split('/').some((part) => part === '.' || part === '..')
+  expect(safeQrPath, 'shop.wechat.qrImage needs a local /images/ WebP path.')
+  if (safeQrPath) {
+    const qrFile = new URL('../public' + qrPath, import.meta.url)
+    if (existsSync(qrFile)) asset(qrPath, 'shop.wechat.qrImage', true)
+    else console.warn('WeChat QR image not added yet: place the WebP at public' + qrPath + '.')
+  }
 }
 if (shop.email) expect(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(shop.email), 'shop.email needs a valid address.')
 if (shop.mapsUrl) expect(/^https:\/\//i.test(shop.mapsUrl), 'shop.mapsUrl needs an HTTPS URL.')

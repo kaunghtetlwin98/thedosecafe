@@ -67,6 +67,10 @@
     "display": "+95 9680500262",
     "href": "tel:+959680500262"
   },
+  "wechat": {
+    "qrImage": "/images/wechat-qr.webp",
+    "displayName": "The Dose Cafe"
+  },
   "email": "thedosecoffeehouse@gmail.com",
   "mapsUrl": "https://maps.app.goo.gl/r25BEhxBKxV9LaLp7",
   "socials": [
