@@ -6,7 +6,6 @@ import {
 } from 'react'
 import { Search } from 'lucide-react'
 import {
-  FloatingActions,
   Footer,
   Header,
   Hero,
@@ -91,10 +90,13 @@ export default function App() {
   )
 
   const [showTop, setShowTop] = useState(false)
+  const [footerActionsAttached, setFooterActionsAttached] = useState(false)
 
   const appRef = useRef(null)
   const headerRef = useRef(null)
   const controlsRef = useRef(null)
+  const footerRef = useRef(null)
+  const actionsAnchorRef = useRef(null)
 
   const text = strings[language]
 
@@ -158,22 +160,28 @@ export default function App() {
         )
       }
 
-      const pageBottom =
-        window.scrollY + window.innerHeight
-
-      const documentBottom =
-        document.documentElement.scrollHeight
-
-      if (
-        window.scrollY > 0 &&
-        pageBottom >= documentBottom - 2
-      ) {
+      const footerTop =
+        footerRef.current?.getBoundingClientRect().top ?? Infinity
+      const actionAnchor = actionsAnchorRef.current
+      const actionsGap = actionAnchor
+        ? Number.parseFloat(getComputedStyle(actionAnchor).bottom) || 16
+        : 16
+      const actionsBoundary = actionAnchor
+        ? actionAnchor.getBoundingClientRect().bottom + actionsGap
+        : window.innerHeight
+      const mobileViewport =
+        window.matchMedia('(max-width: 639px)').matches
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         current =
           sections.at(-1)?.category.id
       }
 
       setActive(current)
       setShowTop(window.scrollY > 460)
+      setFooterActionsAttached(
+        mobileViewport &&
+          footerTop <= actionsBoundary,
+      )
     }
 
     function scheduleUpdate() {
@@ -342,17 +350,18 @@ export default function App() {
         )}
       </main>
 
+      <div
+        ref={actionsAnchorRef}
+        className="footer-actions-anchor"
+        aria-hidden="true"
+      />
       <Footer
         shop={shop}
         language={language}
         text={text}
-      />
-
-      <FloatingActions
-        shop={shop}
-        language={language}
-        text={text}
         showTop={showTop}
+        footerRef={footerRef}
+        footerActionsAttached={footerActionsAttached}
       />
     </div>
   )

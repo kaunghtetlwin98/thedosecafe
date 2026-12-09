@@ -8,7 +8,6 @@ import {
   MapPin,
   Music2,
   Phone,
-  ScanLine,
 } from 'lucide-react'
 import {
   languageOptions,
@@ -200,11 +199,22 @@ const socialIcons = {
   Facebook,
 }
 
-export function Footer({ shop, language, text }) {
+export function Footer({
+  shop,
+  language,
+  text,
+  showTop,
+  footerRef,
+  footerActionsAttached,
+}) {
   return (
     <footer
       id="visit"
-      className="site-footer"
+      ref={footerRef}
+      className={
+        'site-footer ' +
+        (footerActionsAttached ? 'has-attached-actions' : '')
+      }
       aria-labelledby="visit-title"
     >
       <div className="container-shell">
@@ -329,6 +339,17 @@ export function Footer({ shop, language, text }) {
           <p>digital menu by mikey</p>
         </div>
       </div>
+
+      <div className="footer-action-dock">
+        <FloatingActions
+          shop={shop}
+          language={language}
+          text={text}
+          showTop={showTop}
+          footerActionsAttached={footerActionsAttached}
+        />
+      </div>
+
     </footer>
   )
 }
@@ -338,6 +359,7 @@ export function FloatingActions({
   language,
   text,
   showTop,
+  footerActionsAttached = false,
 }) {
   const [phoneOrderOpen, setPhoneOrderOpen] =
     useState(false)
@@ -384,7 +406,12 @@ export function FloatingActions({
 
   return (
     <>
-      <div className="floating-actions">
+      <div
+        className={
+          'floating-actions ' +
+          (footerActionsAttached ? 'is-footer-attached' : '')
+        }
+      >
         {shop.wechat?.qrImage && (
           <button
             ref={wechatButton}
@@ -442,19 +469,16 @@ export function FloatingActions({
           onClose={() => setWechatOpen(false)}
         >
           <div className="wechat-content">
-            <div className="wechat-badge">
-              <WeChatMark size={34} />
-            </div>
+            <h2 id="wechat-connect-title">{text.wechatTitle}</h2>
             <p className="wechat-description">{text.wechatDescription}</p>
             <WeChatQr
               src={shop.wechat.qrImage}
               alt={text.wechatQrAlt}
               placeholder={text.wechatQrPlaceholder}
             />
-            <div className="wechat-scan-label">
-              <ScanLine size={19} aria-hidden="true" />
-              <span>{text.wechatScan}</span>
-            </div>
+            <p className="wechat-cafe-name">
+              {localize(shop.wechat.displayName, language) || text.wechatCafeName}
+            </p>
           </div>
         </Modal>
       )}

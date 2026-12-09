@@ -12,7 +12,7 @@ export const strings = {
     wechatDescription: 'Scan the QR code to order',
     wechatQrAlt: 'the dose COFFEEHOUSE WeChat QR code',
     wechatQrPlaceholder: 'Add wechat-qr.webp to public/images',
-    wechatCafeName: 'the dose COFFEEHOUSE', wechatScan: 'Scan to Order',
+    wechatCafeName: 'the dose COFFEEHOUSE',
     menuTitle: 'Menu',
   },
   my: {
@@ -28,7 +28,7 @@ export const strings = {
     wechatDescription: 'မှာယူရန် QR code ကို scan ဖတ်ပါ',
     wechatQrAlt: 'the dose COFFEEHOUSE ၏ WeChat QR code',
     wechatQrPlaceholder: 'public/images ထဲသို့ wechat-qr.webp ထည့်ပါ',
-    wechatCafeName: 'the dose COFFEEHOUSE', wechatScan: 'Scan ဖတ်ပြီး မှာယူရန်',
+    wechatCafeName: 'the dose COFFEEHOUSE',
     menuTitle: 'မီနူး',
   },
   'zh-Hans': {
@@ -44,7 +44,7 @@ export const strings = {
     wechatDescription: '扫描二维码下单',
     wechatQrAlt: 'the dose COFFEEHOUSE 微信二维码',
     wechatQrPlaceholder: '请将 wechat-qr.webp 放入 public/images',
-    wechatCafeName: 'the dose COFFEEHOUSE', wechatScan: '扫码下单',
+    wechatCafeName: 'the dose COFFEEHOUSE',
     menuTitle: '菜单',
   },
 }

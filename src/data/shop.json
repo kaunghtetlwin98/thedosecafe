@@ -10,14 +10,14 @@
     "zh-Hans": "the dose"
   },
   "nameAccent": {
-    "en": "COFFEE HOUSE",
-    "my": "COFFEE HOUSE",
-    "zh-Hans": "COFFEE HOUSE"
+    "en": "COFFEE",
+    "my": "COFFEE",
+    "zh-Hans": "COFFEE"
   },
   "brandLine": {
-    "en": "COFFEE HOUSE",
-    "my": "COFFEE HOUSE",
-    "zh-Hans": "COFFEE HOUSE"
+    "en": "COFFEE",
+    "my": "COFFEE",
+    "zh-Hans": "COFFEE"
   },
   "tagline": {
     "en": "YOUR DAILY DOSE OF HAPPINESS",
@@ -41,7 +41,7 @@
   },
   "address": {
     "en": "Room 3, Building 31, Maha Aung Myay Jade Market",
-    "my": "မန္တလေးမြို့၊ မဟာအောင်မြေကျောက်ဝိုင်း၊ အဆောင်နံပတ်(၃၁)၊ အခန်းနံပတ်(၃)",
+    "my": "မန္တလေးမြို့၊ မဟာအောင်မြေကျောက်ဝိုင်း၊ အဆောင်နံပါတ်(၃၁)၊ အခန်းနံပါတ်(၃)",
     "zh-Hans": "马哈昂梅翡翠市场，31号楼，3号房"
   },
   "hours": [
@@ -69,7 +69,7 @@
   },
   "wechat": {
     "qrImage": "/images/wechat-qr.webp",
-    "displayName": "The Dose Cafe"
+    "displayName": "the dose coffee"
   },
   "email": "thedosecoffeehouse@gmail.com",
   "mapsUrl": "https://maps.app.goo.gl/r25BEhxBKxV9LaLp7",
@@ -100,8 +100,8 @@
   "siteUrl": "https://thedosecafe.netlify.app/",
   "shareImage": "/images/the-dose-share-v2.png",
   "seoDescription": {
-    "en": "Explore the dose coffeehouse menu in Mandalay.",
-    "my": "မန္တလေးမြို့က the dose coffeehouse ရဲ့ ကော်ဖီ မီနူးတွေကို ကြည့်ပါ။",
-    "zh-Hans": "浏览曼德勒 The Dose Coffee House 菜单，查看咖啡、抹茶和茶饮的缅元价格。"
+    "en": "Explore the dose coffee menu in Mandalay.",
+    "my": "မန္တလေးမြို့က the dose coffee ရဲ့ ကော်ဖီ မီနူးတွေကို ကြည့်ပါ။",
+    "zh-Hans": "浏览曼德勒 the dose Coffee 菜单，查看咖啡、抹茶和茶饮的缅元价格。"
   }
 }

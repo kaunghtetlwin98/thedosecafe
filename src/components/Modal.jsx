@@ -27,13 +27,11 @@ export function Modal({
           opacity: 0,
           transform: 'translateY(20px) scale(0.88)',
           borderRadius: '999px',
-          clipPath: 'circle(10% at 50% 50%)',
         },
         {
           opacity: 1,
           transform: 'translateY(0) scale(1)',
           borderRadius: '1.15rem',
-          clipPath: 'circle(150% at 50% 50%)',
         },
       ]
     }
@@ -41,39 +39,30 @@ export function Modal({
     const bounds = panel.getBoundingClientRect()
     const panelCenterX = bounds.left + bounds.width / 2
     const panelCenterY = bounds.top + bounds.height / 2
+
     const translateX = origin.x - panelCenterX
     const translateY = origin.y - panelCenterY
 
     return [
       {
-        opacity: 0.1,
-        transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(0.12)`,
+        opacity: 0.16,
+        transform:
+          `translate3d(${translateX}px, ${translateY}px, 0) ` +
+          'scale(0.16)',
         borderRadius: '999px',
-        clipPath: 'circle(45% at 50% 50%)',
-        filter: 'blur(0px)',
       },
       {
-        opacity: 0.45,
-        offset: 0.34,
-        transform: `translate3d(${translateX * 0.72}px, ${translateY * 0.72}px, 0) scale(0.28)`,
-        borderRadius: '999px',
-        clipPath: 'circle(58% at 50% 50%)',
-        filter: 'blur(0px)',
-      },
-      {
-        opacity: 0.82,
+        opacity: 0.88,
         offset: 0.72,
-        transform: `translate3d(${translateX * 0.14}px, ${translateY * 0.14}px, 0) scale(0.92)`,
+        transform:
+          `translate3d(${translateX * 0.1}px, ${translateY * 0.1}px, 0) ` +
+          'scale(0.92)',
         borderRadius: '1.45rem',
-        clipPath: 'circle(115% at 50% 50%)',
-        filter: 'blur(0px)',
       },
       {
         opacity: 1,
         transform: 'translate3d(0, 0, 0) scale(1)',
         borderRadius: '1.15rem',
-        clipPath: 'circle(150% at 50% 50%)',
-        filter: 'blur(0px)',
       },
     ]
   }, [origin])
@@ -105,27 +94,27 @@ export function Modal({
         opacity: 1,
         transform: 'translate3d(0, 0, 0) scale(1)',
         borderRadius: '1.15rem',
-        clipPath: 'circle(150% at 50% 50%)',
       },
       {
-        opacity: 0.82,
+        opacity: 0.88,
         offset: 0.28,
-        transform: `translate3d(${translateX * 0.14}px, ${translateY * 0.14}px, 0) scale(0.92)`,
+        transform:
+          `translate3d(${translateX * 0.1}px, ${translateY * 0.1}px, 0) ` +
+          'scale(0.92)',
         borderRadius: '1.45rem',
-        clipPath: 'circle(115% at 50% 50%)',
       },
       {
-        opacity: 0.35,
-        offset: 0.68,
-        transform: `translate3d(${translateX * 0.72}px, ${translateY * 0.72}px, 0) scale(0.28)`,
+        opacity: 0.16,
+        offset: 0.72,
+        transform:
+          `translate3d(${translateX}px, ${translateY}px, 0) ` +
+          'scale(0.16)',
         borderRadius: '999px',
-        clipPath: 'circle(58% at 50% 50%)',
       },
       {
         opacity: 0,
         transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(0.12)`,
         borderRadius: '999px',
-        clipPath: 'circle(45% at 50% 50%)',
       },
     ]
   }, [origin])
@@ -137,6 +126,7 @@ export function Modal({
     if (!element || !panel || closing.current) return
 
     closing.current = true
+
     openAnimation.current?.cancel()
     closeAnimation.current?.cancel()
 
@@ -148,7 +138,7 @@ export function Modal({
     element.classList.add('is-closing')
 
     closeAnimation.current = panel.animate(getCloseFrames(), {
-      duration: 380,
+      duration: window.matchMedia('(max-width: 639px)').matches ? 300 : 380,
       easing: 'cubic-bezier(.7, 0, .84, 0)',
       fill: 'forwards',
     })
@@ -156,7 +146,7 @@ export function Modal({
     try {
       await closeAnimation.current.finished
     } catch {
-      // Continue closing if the animation is cancelled.
+      // Closing still continues if the animation is cancelled.
     }
 
     if (element.open) element.close()
@@ -174,11 +164,10 @@ export function Modal({
 
     if (!reduceMotion()) {
       panel.style.transformOrigin = 'center center'
-      panel.style.willChange =
-        'transform, opacity, border-radius, clip-path'
+      panel.style.willChange = 'transform, opacity, border-radius'
 
       openAnimation.current = panel.animate(getOpenMorphFrames(), {
-        duration: 520,
+        duration: window.matchMedia('(max-width: 639px)').matches ? 400 : 520,
         easing: 'cubic-bezier(.16, 1, .3, 1)',
         fill: 'both',
       })
